@@ -1,0 +1,73 @@
+# ===============================
+# SALES DATA ANALYSIS PROJECT
+# ===============================
+
+# Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# -------------------------------
+# 1. Load Data
+# -------------------------------
+df = pd.read_csv("sales.csv")
+
+print("=== First 5 rows ===")
+print(df.head())
+
+# -------------------------------
+# 2. Data Cleaning
+# -------------------------------
+print("\nMissing values:")
+print(df.isnull().sum())
+
+df = df.dropna()  # remove missing values
+
+# -------------------------------
+# 3. KPIs Calculation
+# -------------------------------
+total_sales = df["Revenue"].sum()
+total_profit = df["Profit"].sum()
+best_product = df.groupby("Product")["Revenue"].sum().idxmax()
+
+print("\n=== KPIs ===")
+print("Total Revenue:", total_sales)
+print("Total Profit:", total_profit)
+print("Best Product:", best_product)
+
+# -------------------------------
+# 4. Visualization
+# -------------------------------
+sales_by_product = df.groupby("Product")["Revenue"].sum()
+
+plt.bar(sales_by_product.index, sales_by_product.values)
+plt.title("Revenue by Product")
+plt.xlabel("Product")
+plt.ylabel("Revenue")
+plt.xticks(rotation=45)
+
+
+Product,Revenue,Profit
+A,1200,300
+B,1500,400
+C,800,150
+D,2000,600
+A,900,200
+B,1100,350
+C,700,120
+
+# Sales Data Analysis Project
+
+## Description
+This project analyzes sales data using Python.
+
+## Steps
+- Data loading
+- Data cleaning
+- KPI calculation
+- Data visualization
+
+## Tools
+- Python
+- Pandas
+- Matplotlib
+plt.show()
